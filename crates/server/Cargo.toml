@@ -1,0 +1,10 @@
+[package]
+name = "cinedrop-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+cinedrop-core = { version = "0.1.0", path = "../core" }
+tokio = { version = "1.54.1", features = ["full"] }
+tracing = "0.1.44"

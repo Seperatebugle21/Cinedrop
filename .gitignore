@@ -3,3 +3,7 @@ target/
 .DS_Store
 /src-tauri/gen/
 /src-tauri/binaries/
+node_modules/
+*.tsbuildinfo
+/src-tauri/ffmpeg/
+/ui/test-results/

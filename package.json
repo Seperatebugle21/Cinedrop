@@ -1,0 +1,16 @@
+{
+  "name": "cinedrop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cinedrop desktop app (Tauri shell around the Rust core and React UI)",
+  "scripts": {
+    "ui": "npm --prefix ui run dev",
+    "core": "cargo run -p cinedrop-server",
+    "desktop": "tauri dev",
+    "build": "tauri build",
+    "icons": "tauri icon src-tauri/icons/app-icon.png"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

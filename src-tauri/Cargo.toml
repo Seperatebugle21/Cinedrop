@@ -1,0 +1,24 @@
+[package]
+name = "cinedrop-desktop"
+version = "0.1.0"
+description = "Cinedrop desktop app"
+edition = "2021"
+publish = false
+
+[lib]
+name = "cinedrop_desktop"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+anyhow = "1"
+cinedrop-core = { path = "../crates/core" }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+url = "2"

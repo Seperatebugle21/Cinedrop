@@ -73,14 +73,30 @@ servers, public-domain archives and add-ons the user installs. For everything
 else, the TMDB "where to watch" data (from JustWatch) lists the free,
 ad-supported and subscription services that carry the title in the user's region.
 
-## Roadmap
+## Status
 
-| Phase | Scope |
-|---|---|
-| 1 Foundation | workspace, core server, DB, settings, UI shell, theme, navigation |
-| 2 Discovery | metadata providers, caching, search, details, home sections, where to watch |
-| 3 Playback | player, direct/remux/transcode, subtitles, audio tracks, progress, external player |
-| 4 Sources | plugin system, providers, ranking, automatic fallback |
-| 5 Downloads | manager, queue, resume, offline library, storage |
-| 6 Library | watchlist, favourites, collections, continue watching, recommendations, local library |
-| 7 Polish | controller navigation, error handling, tests, Windows installer (CI) |
+| Phase | Scope | State |
+|---|---|---|
+| 1 Foundation | workspace, core server, DB, settings, UI shell, theme, navigation | done |
+| 2 Discovery | metadata providers, caching, search, details, home sections, where to watch | done |
+| 3 Playback | player, direct/remux/transcode, subtitles, audio tracks, progress, external player | done |
+| 4 Sources | plugin system, providers, ranking, automatic fallback | done |
+| 5 Downloads | manager, queue, resume, offline library, storage | done |
+| 6 Library | watchlist, favourites, collections, continue watching, recommendations, local library | done |
+| 7 Polish | controller navigation, error handling, tests, Windows installer (CI) | done |
+
+### Desktop shell
+
+`src-tauri` starts the core inside the app process (port 47630, or a free port
+if that is taken), then opens a window on it. The UI is a "remote" origin to
+Tauri, so the capability in `src-tauri/capabilities/main.json` grants it exactly
+two app commands: `set_fullscreen` (element fullscreen → window fullscreen) and
+`open_external` (http/https links open in the system browser). A second launch
+focuses the running window.
+
+### Next steps
+
+* macOS build (the shell and core already compile for it; needs signing/notarisation in CI).
+* Home-server mode: let other devices on the network use the core (needs pairing
+  instead of the per-launch token).
+* Apple clients (iOS/iPadOS/tvOS) talking to the same HTTP API.

@@ -6,6 +6,7 @@ import { SourcePicker } from "./components/SourcePicker";
 import { ErrorState, Spinner } from "./components/States";
 import { Toasts } from "./components/Toasts";
 import { useCoreEvents } from "./lib/events";
+import { installNativeBridges } from "./lib/native";
 import { installSpatialNav } from "./lib/spatial";
 import { BrowsePage } from "./pages/Browse";
 import { DiscoverPage } from "./pages/Discover";
@@ -50,6 +51,7 @@ export function App() {
   useTheme();
   useCoreEvents();
 
+  useEffect(() => installNativeBridges(), []);
   useEffect(
     () =>
       installSpatialNav(

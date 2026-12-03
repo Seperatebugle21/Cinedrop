@@ -77,6 +77,7 @@ export function SearchPage() {
   return (
     <div style={{ paddingTop: 32 }}>
       <div className="section" style={{ marginTop: 0 }}>
+        <h1 className="page-title sr-only">Search</h1>
         <div className="search-box">
           <SearchIcon size={20} />
           <input

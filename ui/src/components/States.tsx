@@ -7,7 +7,7 @@ export function Spinner({ large }: { large?: boolean }) {
 
 export function ErrorState({ error, onRetry, title = "Something went wrong" }: { error: unknown; onRetry?: () => void; title?: string }) {
   return (
-    <div className="state" role="alert">
+    <div className="state state-error" role="alert">
       <div className="state-icon">
         <AlertTriangle size={24} />
       </div>
